@@ -1,54 +1,68 @@
-# My Contributions to the CNCF Ecosystem 
+# My Contributions to the CNCF Ecosystem
 
-Contributions span 3 repositories under the CNCF Ecosystem.
-
----
-
-## Repo: `kubernetes-sigs/node-readiness-controller`
-
-### Pull Requests
-
-- [#381](https://github.com/kubernetes-sigs/node-readiness-controller/pull/381) :- Opened a PR for Clear FailedNodes on successful node reconciliation. Also fixes a state leak in the NodeReconciler.
-- [#359](https://github.com/kubernetes-sigs/node-readiness-controller/pull/359) :- [test] add e2e coverage for missing condition handling and finalizer cleanup.
-- [#437](https://github.com/kubernetes-sigs/node-readiness-controller/pull/437) :- feat(chart): Added topologySpreadConstraints support for multi-zone high availability.
-- [#456](https://github.com/kubernetes-sigs/node-readiness-controller/pull/456) :- feat(chart): Adding Prometheus ServiceMonitor support (open).
-  
-### Issues Created
-
-- [#376](https://github.com/kubernetes-sigs/node-readiness-controller/issues/376) :- [Bug] Open NodeReconciler permanently leaks transient errors into Status.FailedNodes
-- [#358](https://github.com/kubernetes-sigs/node-readiness-controller/issues/358) :- [FEATURE] Add missing E2E test coverage for Finalizer Cleanup and Missing Conditions
-- [#375](https://github.com/kubernetes-sigs/node-readiness-controller/issues/375) :- [BUG] Deleting a NodeReadinessRule orphans bootstrap completed annotations on Nodes
-
-### PRs Reviewed
-
-- [#388 - (by tejassinghbhati)](https://github.com/kubernetes-sigs/node-readiness-controller/pull/388) :- Reviewed this PR and left feedback for adding a helm upgrade section, and requested a line noting users can supply their own overrides file using `-f custom-values.yaml`.
-- [#411 - (by vishnukothakapu)](https://github.com/kubernetes-sigs/node-readiness-controller/pull/411) :- Reviewed this PR adding a PodDisruptionBudget for high availability, suggest them to improve the test case and pointing out the condition which is being silently dropped.
-- [#406 - (by rawadhossain)](https://github.com/kubernetes-sigs/node-readiness-controller/pull/406) :- Reviewed this PR adding a `node_readiness_build_info` metric.
+Contributions span Kubernetes cluster orchestration (Kubernetes SIGs), disaster recovery infrastructure (Velero), and extensible Kubernetes web interfaces (Headlamp).
 
 ---
 
-## Repo: `velero-io/velero`
- 
-### Pull Requests
+### Repo: `kubernetes-sigs/node-readiness-controller`
 
-- [#10253](https://github.com/velero-io/velero/pull/10253) :- Opened a refactor PR to remove legacy hardcoding of `resticrepositories` from the restore controller.
-- [#10248](https://github.com/velero-io/velero/pull/10248) :- Opened a refactor PR to remove deprecated `BackupVolumeInfo` logic from the restore loop.
+#### Pull Requests Authored
 
-### Issues Created
+##### Merged
+* [#494](https://github.com/kubernetes-sigs/node-readiness-controller/pull/494) - Eliminated bootstrap scheduling deadlocks by implementing Kubernetes `MutatingAdmissionPolicy` CEL expressions to auto-inject tolerations into critical infrastructure DaemonSets.
+* [#470](https://github.com/kubernetes-sigs/node-readiness-controller/pull/470) - Fixed validating webhook failures in the Helm chart by exposing explicit `caBundle` injection when `cert-manager` is disabled.
+* [#437](https://github.com/kubernetes-sigs/node-readiness-controller/pull/437) - Added native `topologySpreadConstraints` support to the Helm chart to enable multi-zone high-availability deployments.
+* [#381](https://github.com/kubernetes-sigs/node-readiness-controller/pull/381) - Fixed a state leak in `NodeReconciler` where transient evaluation errors were permanently retained in `rule.Status.FailedNodes` after successful retries.
+* [#359](https://github.com/kubernetes-sigs/node-readiness-controller/pull/359) - Added E2E integration test coverage verifying unsatisfied taint handling for missing node conditions and finalizer cleanup lifecycles.
 
-- [#10246](https://github.com/velero-io/velero/issues/10246) :- [Feature Request] Proposed native Client-Side Encryption (CSE) support for backup payloads to mitigate risks from storage misconfigurations.
+##### In Review / Open
+* [#521](https://github.com/kubernetes-sigs/node-readiness-controller/pull/521) - Authored official mdBook user documentation and setup guides for the `MutatingAdmissionPolicy` DaemonSet toleration feature.
+* [#456](https://github.com/kubernetes-sigs/node-readiness-controller/pull/456) - Added native Prometheus Operator `ServiceMonitor` templates guarded by API discovery checks to automatically configure metrics scraping with TLS support.
 
-### PRs Reviewed
+#### Pull Requests Reviewed (Non-Author)
+* [#461](https://github.com/kubernetes-sigs/node-readiness-controller/pull/461) - **Helm Security** - Reviewed configurable `automountServiceAccountToken` flags and extra volume mount extensions for least-privilege controller deployments.
+* [#411](https://github.com/kubernetes-sigs/node-readiness-controller/pull/411) - **High Availability** - Reviewed `PodDisruptionBudget` manifests and `minAvailable` constraints to safeguard controller availability during node drains.
+* [#406](https://github.com/kubernetes-sigs/node-readiness-controller/pull/406) - **Telemetry** - Reviewed Prometheus instrumentation exposing build, commit, and version metrics via `node_readiness_build_info`.
+* [#388](https://github.com/kubernetes-sigs/node-readiness-controller/pull/388) - **Docs** - Verified CLI commands and configuration flag tables in the Helm installation documentation.
 
-- [#10252 - (by Ralthos)](https://github.com/velero-io/velero/pull/10252) :- Reviewed the PR & Requested changes that returning `nil` on no artifacts would hang the CLI for 1 min (it only polls `DownloadURL`, ignoring phase) and suggested checking phase in the CLI before creating the `DownloadRequest`. Also flagged a hardcoded 13 phase test array as a false safety net that won't catch new API phases.
+#### Issues & Architecture Proposals
+* [#514](https://github.com/kubernetes-sigs/node-readiness-controller/issues/514) - Created tracking epic for `MutatingAdmissionPolicy` documentation and E2E validation.
+* [#462](https://github.com/kubernetes-sigs/node-readiness-controller/issues/462) - Diagnosed validating webhook rejection on clusters running without `cert-manager` (fixed via PR #470).
+* [#443](https://github.com/kubernetes-sigs/node-readiness-controller/issues/443) - Proposed adding native `ServiceMonitor` resources to the Helm chart (addressed via PR #456).
+* [#413](https://github.com/kubernetes-sigs/node-readiness-controller/issues/413) - Proposed native zone-aware scheduling via `topologySpreadConstraints` (fixed via PR #437).
+* [#376](https://github.com/kubernetes-sigs/node-readiness-controller/issues/376) - Diagnosed node reconciler bug causing transient errors to permanently leak into controller status (fixed via PR #381).
+* [#375](https://github.com/kubernetes-sigs/node-readiness-controller/issues/375) - Identified orphan bootstrap completed annotations left on Nodes when deleting rules in `bootstrap-only` enforcement mode.
+* [#358](https://github.com/kubernetes-sigs/node-readiness-controller/issues/358) - Defined missing E2E test matrix for finalizer cleanup and unsatisfied condition checks (implemented via PR #359).
+
 ---
 
- ## Repo: `headlamp-k8s/plugins`
+### Repo: `velero-io/velero`
 
- ### Pull Requests
- 
- - [#1088](https://github.com/headlamp-k8s/plugins/pull/1088) :- fix(app-catalog): resolve memory leaks in release detail view- #1088
+#### Pull Requests Authored
 
-### Issues Created 
+##### Merged
+* [#10385](https://github.com/velero-io/velero/pull/10385) - Remediated core context propagation tech debt by replacing `context.TODO()` with proper `context.Context` plumbing across Kubernetes Secret and Namespace utilities.
 
-- [#1085](https://github.com/headlamp-k8s/plugins/issues/1085) :- [Bug] app-catalog: Releases Detail.tsx lacks fetch cancellation & leaks recursive timeout
+##### In Review / Open
+* [#10893](https://github.com/velero-io/velero/pull/10893) - Phase 2 of context propagation refactoring, bubbling up `context.Context` through core PVC, CSI, and Pod Volume utilities.
+
+#### Pull Requests Reviewed (Non-Author)
+* [#10252](https://github.com/velero-io/velero/pull/10252) - **Storage Optimization** - Reviewed download URL signing logic to skip cloud storage signing when backup artifacts have not yet been produced.
+* [#10249](https://github.com/velero-io/velero/pull/10249) - **CSI Watch Migration** - Reviewed event-driven Kubernetes watch replacement for CSI snapshot handle polling to reduce API server load.
+
+#### Issues & Architecture Proposals
+* [#10265](https://github.com/velero-io/velero/issues/10265) - Diagnosed widespread use of `context.TODO()` in `pkg/util/kube` and `pkg/util/podvolume` that stripped cancellation signals and broke OpenTelemetry tracing during backup/restore runs.
+* [#10285](https://github.com/velero-io/velero/issues/10285) - Proposed dynamic `BackupVolumeInfoMap` mock population in PV restore test harnesses to decouple tests from deprecated tracking structs.
+* [#10246](https://github.com/velero-io/velero/issues/10246) - Proposed native Client-Side Encryption (CSE) for backup payloads before cloud storage transmission to protect against bucket misconfigurations.
+
+---
+
+### Repo: `headlamp-k8s/plugins`
+
+#### Pull Requests Authored
+
+##### In Review / Open
+* [#1088](https://github.com/headlamp-k8s/plugins/pull/1088) - Resolved memory leaks and `setState`-after-unmount warnings in the App Catalog `ReleaseDetail` component by adding abortable fetch cancellation and clearing recursive polling timers.
+
+#### Issues Created
+* [#1085](https://github.com/headlamp-k8s/plugins/issues/1085) - Documented root cause and reproduction steps for uncancelled asynchronous fetch requests and timer leaks in the App Catalog UI.
