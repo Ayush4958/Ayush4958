@@ -9,6 +9,9 @@ Contributions span Kubernetes cluster orchestration (Kubernetes SIGs), disaster 
 #### Pull Requests Authored
 
 ##### Merged
+* [#569](https://github.com/kubernetes-sigs/node-readiness-controller/pull/569) - Expanded `MutatingAdmissionPolicy` E2E coverage to verify DaemonSets configured with keyless `operator: Exists` tolerations.
+* [#536](https://github.com/kubernetes-sigs/node-readiness-controller/pull/536) - Enforced strict CRD API immutability on `spec.taint.value` by normalizing omitted values to empty strings on old and new rules, preventing post-creation mutations and lookup errors.
+* [#529](https://github.com/kubernetes-sigs/node-readiness-controller/pull/529) - Added live Kubernetes E2E integration tests in `test/e2e/admission_policy_test.go` verifying `ConfigMap/readiness-taints` initialization and automatic `NoSchedule` toleration injection across DaemonSet `CREATE` and `UPDATE` events.
 * [#494](https://github.com/kubernetes-sigs/node-readiness-controller/pull/494) - Eliminated bootstrap scheduling deadlocks by implementing Kubernetes `MutatingAdmissionPolicy` CEL expressions to auto-inject tolerations into critical infrastructure DaemonSets.
 * [#470](https://github.com/kubernetes-sigs/node-readiness-controller/pull/470) - Fixed validating webhook failures in the Helm chart by exposing explicit `caBundle` injection when `cert-manager` is disabled.
 * [#437](https://github.com/kubernetes-sigs/node-readiness-controller/pull/437) - Added native `topologySpreadConstraints` support to the Helm chart to enable multi-zone high-availability deployments.
